@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHORAGA - Dataset Sorting and Verification</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">MAHORAGA - Adaptive Framework for Multi-Dataset Sorting and Verification</h1>
+        
+        <!-- Upload Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Dataset Upload</h5>
+            </div>
+            <div class="card-body">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <input class="form-control" type="file" id="fileInput" accept=".csv" multiple>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Datasets</button>
+                </form>
+                <div id="uploadStatus" class="mt-3"></div>
+            </div>
+        </div>
+
+        <!-- Datasets List -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Uploaded Datasets</h5>
+            </div>
+            <div class="card-body">
+                <ul id="datasetsList" class="list-group"></ul>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Data Preview</h5>
+            </div>
+            <div class="card-body">
+                <div id="previewContent"></div>
+            </div>
+        </div>
+
+        <!-- Sort Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Sorting System</h5>
+            </div>
+            <div class="card-body">
+                <div id="sortControls" style="display: none;">
+                    <select id="sortColumn" class="form-select mb-2"></select>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="sortOrder" id="asc" value="true" checked>
+                        <label class="form-check-label" for="asc">Ascending</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="sortOrder" id="desc" value="false">
+                        <label class="form-check-label" for="desc">Descending</label>
+                    </div>
+                    <button id="sortBtn" class="btn btn-success mt-2">Sort</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verify Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Verification System</h5>
+            </div>
+            <div class="card-body">
+                <div id="verifyContent"></div>
+                <canvas id="nullsChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- Download Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Download Sorted Dataset</h5>
+            </div>
+            <div class="card-body">
+                <button id="downloadBtn" class="btn btn-info" style="display: none;">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
